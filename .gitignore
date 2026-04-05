@@ -1,0 +1,35 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+.flattened-pom.xml
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.class
+*.classpath
+.project
+.settings/
+.DS_Store
+
+# Build
+build/
+dist/
+out/
+*.log
+
+# Test
+.coverage
+jacoco.exec
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+dependency-reduced-pom.xml

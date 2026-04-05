@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "interactive",
+		"chat.tools.terminal.autoApprove": {
+			"/^mvn -q clean install; if \\(\\$LASTEXITCODE -eq 0\\) \\{ Write-Host \"BUILD_OK\" \\}; Get-ChildItem -Path target -Filter \\*\\.jar \\| Select-Object Name,Length; Get-ChildItem -Path \"C:\\\\sysdata\\\\flow\\\\maven\\\\com\\\\flow\\\\connect\\\\eongw\" -Recurse -File -ErrorAction SilentlyContinue \\| Select-Object FullName$/": {
+				"approve": true,
+				"matchCommandLine": true
+			}
+		}
+	}
+}
