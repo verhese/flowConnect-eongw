@@ -335,4 +335,25 @@ public class EongwChannel extends AbstractCommunicationChannel {
     public EongwEnvironment getEnvironment() {
         return environment;
     }
+
+    /**
+     * Close the EONGW channel and invalidate the cached access token.
+     * Called by the final close() method in AbstractCommunicationChannel.
+     */
+    @Override
+    protected void doClose() throws ChannelException {
+        try {
+            // Clear the cached access token to prevent use after close
+            if (accessToken != null) {
+                accessToken = null;
+                tokenExpiresAt = 0;
+                logger.info("EONGW access token invalidated on channel close");
+            }
+            // Additional cleanup could be done here if needed in the future
+            // (e.g., explicit logout if FediamAuthClient provides such method)
+        } catch (Exception e) {
+            logger.error("Error during EONGW channel close", e);
+            throw new ChannelException("Failed to close EONGW channel", e);
+        }
+    }
 }

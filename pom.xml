@@ -4,14 +4,14 @@
 
     <groupId>com.flow.connect</groupId>
     <artifactId>flow-connect-eongw</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.3</version>
     <name>flow-connect-eongw</name>
     <description>Economic Operator Notification Gateway implementation for customs declarations using FlowConnect</description>
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <flow-connect.version>0.1.0</flow-connect.version>
+        <flow-connect.version>0.1.1</flow-connect.version>
         <http-client.version>4.5.14</http-client.version>
         <jackson.version>2.15.2</jackson.version>
         <junit.version>5.9.2</junit.version>

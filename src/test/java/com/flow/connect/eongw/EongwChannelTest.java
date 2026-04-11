@@ -196,4 +196,53 @@ class EongwChannelTest {
         EongwChannel defaultChannel = new EongwChannel(EongwEnvironment.ACCEPTANCE);
         assertEquals(EongwEnvironment.ACCEPTANCE, defaultChannel.getEnvironment());
     }
+
+    @Test
+    @DisplayName("Should implement AutoCloseable interface")
+    void testImplementsAutoCloseable() {
+        assertTrue(channel instanceof AutoCloseable, "EongwChannel should implement AutoCloseable");
+    }
+
+    @Test
+    @DisplayName("Should allow use in try-with-resources pattern")
+    void testTryWithResourcesPattern() {
+        // Verify that the class can be used in try-with-resources syntax
+        assertDoesNotThrow(() -> {
+            EongwChannel eongwChannel = new EongwChannel(EongwEnvironment.ACCEPTANCE);
+            assertNotNull(eongwChannel);
+            // In a real scenario, we would connect and use it
+            // Close should be callable without error
+            eongwChannel.close();
+        });
+    }
+
+    @Test
+    @DisplayName("Should invalidate access token on close")
+    void testCloseInvalidatesAccessToken() throws Exception {
+        EongwChannel testChannel = new EongwChannel(EongwEnvironment.ACCEPTANCE);
+        
+        // Simulate setting an access token (normally done during connect)
+        // Access the protected method via reflection for testing
+        java.lang.reflect.Field tokenField = EongwChannel.class.getDeclaredField("accessToken");
+        tokenField.setAccessible(true);
+        tokenField.set(testChannel, "test-token-value");
+        
+        java.lang.reflect.Field tokenExpiryField = EongwChannel.class.getDeclaredField("tokenExpiresAt");
+        tokenExpiryField.setAccessible(true);
+        tokenExpiryField.set(testChannel, System.currentTimeMillis() + 3600000);
+        
+        // Verify token is set
+        String tokenBefore = (String) tokenField.get(testChannel);
+        assertNotNull(tokenBefore, "Token should be set before close");
+        
+        // Close the channel
+        testChannel.close();
+        
+        // Verify token is cleared
+        String tokenAfter = (String) tokenField.get(testChannel);
+        assertNull(tokenAfter, "Token should be null after close");
+        
+        long expiryAfter = (long) tokenExpiryField.get(testChannel);
+        assertEquals(0, expiryAfter, "Token expiry should be reset to 0 after close");
+    }
 }
