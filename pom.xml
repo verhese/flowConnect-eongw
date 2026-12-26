@@ -4,7 +4,7 @@
 
     <groupId>com.flow.connect</groupId>
     <artifactId>flow-connect-eongw</artifactId>
-    <version>0.0.3</version>
+    <version>0.0.4</version>
     <name>flow-connect-eongw</name>
     <description>Economic Operator Notification Gateway implementation for customs declarations using FlowConnect</description>
 
