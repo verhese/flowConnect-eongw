@@ -5,9 +5,9 @@ This document provides a summary of the FlowConnect EONGW implementation project
 ## Project Details
 
 **Project Name**: flow-connect-eongw  
-**Group ID**: com.flow.connect.eongw  
+**Group ID**: com.flow.connect  
 **Artifact ID**: flow-connect-eongw  
-**Version**: 1.0.0-SNAPSHOT  
+**Version**: 0.0.3  
 **Java Version**: 25+  
 **Build Tool**: Maven 3.6+  
 
@@ -143,7 +143,7 @@ Implements: `com.flow.connect.CommunicationChannel`
 
 | Dependency | Version | Scope |
 |-----------|---------|-------|
-| flow-connect-api | 1.0.0-SNAPSHOT | compile |
+| flow-connect-api | 0.1.1 | compile |
 | httpclient | 4.5.14 | compile |
 | jackson-databind | 2.15.2 | compile |
 | jackson-dataformat-xml | 2.15.2 | compile |

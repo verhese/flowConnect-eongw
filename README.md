@@ -319,7 +319,7 @@ The project includes comprehensive tests for:
 
 ## Dependencies
 
-- **flow-connect-api**: v1.0.0-SNAPSHOT
+- **flow-connect-api**: 0.1.1
 - **Apache HttpClient**: 4.5.14
 - **Jackson**: 2.15.2
 - **SLF4J + Logback**: 2.0.7 / 1.5.32
@@ -331,12 +331,42 @@ The project includes comprehensive tests for:
 # Build the project
 mvn clean package
 
+# Install into the local Maven repository (~/.m2/repository)
+mvn clean install
+
 # Create JAR file
 mvn jar:jar
 
 # Generate Javadoc
 mvn javadoc:javadoc
 ```
+
+`flow-connect-api` is resolved from `~/.m2/repository` (install it first with `mvn clean install`
+in a sibling `api` checkout) or from GitHub Packages when authenticated. To consume this module
+from another repository, declare the GitHub Packages repository and dependency:
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/verhese/*</url>
+    </repository>
+</repositories>
+```
+
+```xml
+<dependency>
+    <groupId>com.flow.connect</groupId>
+    <artifactId>flow-connect-eongw</artifactId>
+    <version>0.0.3</version>
+</dependency>
+```
+
+In GitHub Actions, `actions/setup-java` configures the `github` server with the workflow token
+(grant the consuming repository read access to the packages under **Manage Actions access**).
+For local builds, add a `github` server with a classic PAT that has `read:packages` to
+`~/.m2/settings.xml`. Pushing a version tag runs `.github/workflows/maven.yml`, which builds,
+tests, and publishes the artifact to `https://maven.pkg.github.com/verhese/flowConnect-eongw`.
 
 ## Reference Documentation
 

@@ -11,13 +11,21 @@ Get up and running with EONGW in 10 minutes.
 
 ## 1. Add Dependency
 
-Add to your `pom.xml`:
+Add the GitHub Packages repository and dependency to your `pom.xml`
+(see [README.md](README.md#build) for authentication details):
 
 ```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/verhese/*</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>com.flow.connect.eongw</groupId>
+    <groupId>com.flow.connect</groupId>
     <artifactId>flow-connect-eongw</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>0.0.3</version>
 </dependency>
 ```
 

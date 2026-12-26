@@ -48,7 +48,10 @@ mvn clean compile       # Compile sources
 mvn test               # Run 3 test classes (EongwChannelTest, SignatureVerifierTest, CallbackUrlManagerTest)
 mvn clean package      # Full build (compile + test + package)
 mvn verify            # Same as package (preferred for CI/CD)
+mvn clean install     # Install to ~/.m2/repository for local consumers
 ```
+
+`flow-connect-api` resolves from `~/.m2/repository` (run `mvn clean install` in the sibling `api` checkout after API changes) or from GitHub Packages when authenticated. CI (`.github/workflows/maven.yml`) publishes to GitHub Packages on version tag pushes (or manual dispatch with `publish`).
 
 **Test Coverage**:
 - Unit tests in `src/test/java/com/flow/connect/eongw/`
@@ -111,7 +114,7 @@ When adding new features, update relevant docs (link preferred over embedding; s
 
 | Library | Version | Role |
 |---------|---------|------|
-| flow-connect-api | 1.0.0-SNAPSHOT | Channel interface contract |
+| flow-connect-api | 0.1.1 | Channel interface contract |
 | httpclient | 4.5.14 | OAuth2 and API calls |
 | jackson-databind | 2.15.2 | JSON/XML serialization |
 | slf4j-api / logback-classic | 2.0.7 / 1.5.32 | Structured logging |
