@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
@@ -13,7 +13,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <flow-connect.version>0.1.1</flow-connect.version>
         <http-client.version>4.5.14</http-client.version>
-        <jackson.version>2.15.2</jackson.version>
+        <jackson.version>2.18.11</jackson.version>
         <junit.version>5.9.2</junit.version>
         <json.version>20251224</json.version>
     </properties>
