@@ -15,7 +15,7 @@
         <http-client.version>4.5.14</http-client.version>
         <jackson.version>2.18.11</jackson.version>
         <junit.version>5.9.2</junit.version>
-        <json.version>20251224</json.version>
+        <json.version>20260719</json.version>
     </properties>
 
     <dependencies>
